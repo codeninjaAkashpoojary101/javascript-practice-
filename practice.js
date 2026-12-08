@@ -128,50 +128,91 @@
 
 // task 2
 
-function bankAccount(initialBalance) {
-    let balance =initialBalance;
+// function bankAccount(initialBalance) {
+//     let balance =initialBalance;
 
-    function deposite(amt){
-        balance+=amt;
+//     function deposite(amt){
+//         balance+=amt;
 
-    }
+//     }
 
-    function withdraw(amt){
-	if (balance<amt){
-            console.log("insufficient amount ");
-    }
-	else{
-		balance-=amt;
-    }
-}
+//     function withdraw(amt){
+// 	if (balance<amt){
+//             console.log("insufficient amount ");
+//     }
+// 	else{
+// 		balance-=amt;
+//     }
+// }
     
-    function getbalance (){
-    return balance;
-     }
+//     function getbalance (){
+//     return balance;
+//      }
 
-return {
-    deposit: deposite,
-    withdraw: withdraw,
-    getBalance: getbalance
-  };
-
-
-};
-const account = bankAccount(1000);
-
-account.deposit(500);
-console.log(account.getBalance()); // 1500
-
-account.withdraw(300);
-console.log(account.getBalance()); // 1200
-
-account.withdraw(2000); // Insufficient balance
-console.log(account.getBalance()); // 1200
+// return {
+//     deposit: deposite,
+//     withdraw: withdraw,
+//     getBalance: getbalance
+//   };
 
 
+// };
+// const account = bankAccount(1000);
+
+// account.deposit(500);
+// console.log(account.getBalance()); // 1500
+
+// account.withdraw(300);
+// console.log(account.getBalance()); // 1200
+
+// account.withdraw(2000); // Insufficient balance
+// console.log(account.getBalance()); // 1200
+
+//  quick reminder of closure
+
+// basic closure
+// function outer() {
+//     let count = 10;
+
+//     function inner() {
+//         console.log(count);
+//     }
+
+//     inner();
+// }
+// outer(); // 10
 
 
+//by returning inner function
 
+/*
+function outer() {
+    let count = 0;
+
+    return function inner() {
+        count++;
+        console.log(count);
+    };
+}
+
+const result = outer();
+
+result(); // 1
+result(); // 2
+result(); // 3
+*/
+
+
+//closure by callback function 
+function greet() {
+    let message = "Hello";
+
+    setTimeout(function () {
+        console.log(message);
+    }, 2000);
+}
+
+greet();
 
 
 
