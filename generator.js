@@ -92,12 +92,48 @@
 
 
 // fibonacci series using generator
-function* fibonacci(limit) {
-    let [prev, current] = [0, 1];
-    while (limit--) {
-        yield current;
-        [prev, current] = [current, prev + current];
-    }
+// function* fibonacci(limit) {
+//     let [prev, current] = [0, 1];
+//     while (limit--) {
+//         yield current;
+//         [prev, current] = [current, prev + current];
+//     }
+// }
+// const fib = fibonacci(5);
+// console.log([...fib]);
+
+// function* asyncTask() {
+//     console.log('Task 1');
+//     yield new Promise(resolve =>
+//         setTimeout(() =>
+//             resolve('Task 2'), 1000));
+//     console.log('Task 3');
+// }
+// const task = asyncTask();
+// task.next().value.then(console.log);
+// task.next();
+
+
+function * asynctask(){
+    console.log("task 1");
+    yield setTimeout(()=>{
+        console.log("task 2");
+    },5000);
+    console.log("task 3");
+
 }
-const fib = fibonacci(5);
-console.log([...fib]);
+const gen=asynctask();
+gen.next();
+gen.next();
+
+
+function* asyncTask() {
+    console.log('Task 1');
+    yield new Promise(resolve =>
+        setTimeout(() =>
+            resolve('Task 2'), 5000));
+    console.log('Task 3');
+}
+const task = asyncTask();
+task.next().value.then(console.log);
+task.next();
